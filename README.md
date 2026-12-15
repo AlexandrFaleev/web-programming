@@ -39,4 +39,15 @@ npm install
 
 # Для запуска в dev-режиме
 npm run dev
+
+# Для задания 8
+# В одном окне терминала ввести
+npx json-server --watch db.json --port 3000
+
+# Во втором терминале ввести
+npm run dev
+
+# Либо в одном окне терминала:
+
+npm run start
 ```
