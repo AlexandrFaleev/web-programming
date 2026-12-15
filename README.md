@@ -22,6 +22,9 @@ cd quasar-session-4
 
 # Для задания 5
 cd vue-session-5
+
+# Для задания 6
+cd vue-session-6
 ```
 3. Ввести в терминале команды:
 ```bash

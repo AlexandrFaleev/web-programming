@@ -1,0 +1,90 @@
+<template>
+  <q-page padding>
+    <div style="max-width: 600px; margin: auto">
+      <q-btn
+        no-caps
+        flat
+        color="primary"
+        icon="arrow_back"
+        label="Назад к списку"
+        class="q-mb-md"
+        @click="router.push('/students')"
+      />
+      <template v-if="student">
+        <q-card flat bordered>
+          <q-card-section>
+            <div class="text-caption text-grey-7"
+              >Группа {{ student.group }}</div
+            >
+            <h1 class="text-h5 q-my-sm">{{ student.name }}</h1>
+            <div class="row items-center justify-between">
+              <span>Оценка: {{ student.grade }} из 100</span>
+              <q-badge
+                :color="passed ? 'positive' : 'negative'"
+                :label="passed ? 'Сдал' : 'Не сдал'"
+              />
+            </div>
+            <q-linear-progress
+              class="q-mt-md"
+              rounded
+              size="8px"
+              :value="student.grade / 100"
+              :color="passed ? 'positive' : 'negative'"
+            />
+          </q-card-section>
+        </q-card>
+        <div class="row justify-between q-mt-md">
+          <q-btn
+            flat
+            no-caps
+            color="primary"
+            icon="chevron_left"
+            label="Предыдущий"
+            :disable="!previous"
+            @click="go(previous)"
+          />
+          <q-btn
+            flat
+            no-caps
+            color="primary"
+            icon-right="chevron_right"
+            label="Следующий"
+            :disable="!next"
+            @click="go(next)"
+          />
+        </div>
+      </template>
+      <q-banner v-else rounded class="bg-red-1 text-negative" role="alert">
+        Студент не найден. Через 3 секунды откроется список студентов.
+      </q-banner>
+    </div>
+  </q-page>
+</template>
+<script setup>
+import { computed, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { orderedStudents } from '@/composables/students'
+import { PASS_GRADE } from '@/constants'
+
+const route = useRoute()
+const router = useRouter()
+const index = computed(() =>
+  orderedStudents.value.findIndex(s => String(s.id) === route.params.id)
+)
+const student = computed(() => orderedStudents.value[index.value])
+const passed = computed(() => student.value?.grade >= PASS_GRADE)
+const previous = computed(() => orderedStudents.value[index.value - 1])
+const next = computed(() => orderedStudents.value[index.value + 1])
+function go(target) {
+  if (target) router.push({ name: 'student', params: { id: target.id } })
+}
+watch(
+  [() => route.params.id, student],
+  ([id, current], _, onCleanup) => {
+    if (!id || current) return
+    const timer = setTimeout(() => router.push('/students'), 3000)
+    onCleanup(() => clearTimeout(timer))
+  },
+  { immediate: true }
+)
+</script>
