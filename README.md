@@ -25,6 +25,12 @@ cd vue-session-5
 
 # Для задания 6
 cd vue-session-6
+
+# Для задания 7
+cd vue-session-7
+
+# Для задания 8
+cd vue-session-8
 ```
 3. Ввести в терминале команды:
 ```bash
