@@ -1,0 +1,22 @@
+.q-page,
+.q-card {
+  overflow-wrap: anywhere;
+}
+.body--dark {
+  .text-grey-7,
+  .text-grey-8 {
+    color: #c3ccda !important;
+  }
+  .text-primary:not(.bg-primary),
+  a,
+  .q-router-link--active {
+    color: #90caf9 !important;
+  }
+  .text-negative:not(.bg-negative),
+  .q-field__messages {
+    color: #ffabb4 !important;
+  }
+  .q-table tbody tr.selected {
+    background: #253851;
+  }
+}

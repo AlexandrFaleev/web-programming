@@ -31,6 +31,15 @@ cd vue-session-7
 
 # Для задания 8
 cd vue-session-8
+
+# Для задания 9
+cd vue-session-9
+
+# Для задания 10
+cd vue-session-10
+
+# Для задания 11
+cd vue-session-11
 ```
 3. Ввести в терминале команды:
 ```bash
@@ -40,7 +49,7 @@ npm install
 # Для запуска в dev-режиме
 npm run dev
 
-# Для задания 8
+# Для заданий 8–11
 # В одном окне терминала ввести
 npx json-server --watch db.json --port 3000
 
@@ -51,3 +60,7 @@ npm run dev
 
 npm run start
 ```
+
+Для занятий 9–11 используйте логин `teacher` и пароль `12345`. У каждого проекта своя база `db.json`. Запускайте только один JSON Server на порту 3000.
+
+[Архитектура проекта и подготовка к защите](vue-session-11/DEFENSE.md)

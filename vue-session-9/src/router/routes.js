@@ -1,0 +1,42 @@
+const routes = [
+  {
+    path: '/login',
+    name: 'login',
+    component: () => import('@/pages/LoginPage.vue')
+  },
+  {
+    path: '/',
+    meta: { requiresAuth: true },
+    component: () => import('@/layouts/MainLayout.vue'),
+    children: [
+      {
+        path: '',
+        name: 'home',
+        component: () => import('@/pages/IndexPage.vue')
+      },
+      {
+        path: 'students',
+        name: 'students',
+        component: () => import('@/pages/StudentsPage.vue')
+      },
+      {
+        path: 'students/:id',
+        name: 'student',
+        component: () => import('@/pages/StudentPage.vue')
+      },
+      {
+        path: 'about',
+        name: 'about',
+        component: () => import('@/pages/AboutPage.vue')
+      },
+      { path: 'books', component: () => import('@/pages/SecondPage.vue') }
+    ]
+  },
+
+  {
+    path: '/:catchAll(.*)*',
+    component: () => import('@/pages/ErrorNotFound.vue')
+  }
+]
+
+export default routes

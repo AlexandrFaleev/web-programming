@@ -1,0 +1,52 @@
+{
+  "students": [
+    {
+      "id": 1,
+      "name": "Ali",
+      "grade": 80,
+      "group": "В-12",
+      "enrollmentDate": "2026-09-01",
+      "status": "active",
+      "expelledReason": "",
+      "leaveUntil": ""
+    },
+    {
+      "id": 2,
+      "name": "Sara",
+      "grade": 95,
+      "group": "В-11",
+      "enrollmentDate": "2026-09-02",
+      "status": "active",
+      "expelledReason": "",
+      "leaveUntil": ""
+    },
+    {
+      "id": 3,
+      "name": "Omar",
+      "grade": 55,
+      "group": "В-12",
+      "enrollmentDate": "2026-09-03",
+      "status": "active",
+      "expelledReason": "",
+      "leaveUntil": ""
+    },
+    {
+      "name": "Александр",
+      "group": "МИСТ-25-3-1",
+      "grade": 100,
+      "id": 4,
+      "enrollmentDate": "2026-12-15",
+      "status": "active",
+      "expelledReason": "",
+      "leaveUntil": ""
+    }
+  ],
+  "users": [
+    {
+      "id": 1,
+      "username": "teacher",
+      "password": "12345",
+      "name": "Преподаватель"
+    }
+  ]
+}
