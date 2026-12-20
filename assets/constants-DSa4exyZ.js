@@ -1,0 +1,1 @@
+function e(e){return e!=null&&String(e).trim()!==``&&Number(e)>=0&&Number(e)<=100}var t=[`В-11`,`В-12`,`МИСТ-25-3-1`,`ИВТ-101`],n={active:`Учится`,leave:`Академический отпуск`,expelled:`Отчислен`};export{n,e as r,t};
